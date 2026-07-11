@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>愿卡 | 咒语小程序原型</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23263230'/%3E%3Cpath d='M32 11l4.8 14.4L52 30.5 37.5 36 32 53l-5.5-17L12 30.5l15.2-5.1L32 11z' fill='%23f1d99b'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="screen home-screen" id="homeScreen">
+        <div class="temple-veil" aria-hidden="true"></div>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="todayLabel">愿卡</p>
+            <h1>今天，哪一种情绪需要被接住？</h1>
+          </div>
+          <button class="icon-button" id="shuffleButton" aria-label="随机情绪">↻</button>
+        </header>
+
+        <div class="mood-grid" id="moodGrid"></div>
+
+        <article class="daily-note">
+          <p>今日提示</p>
+          <strong>不用马上解释自己，先给情绪一个可以停靠的地方。</strong>
+        </article>
+
+        <button class="oracle-button" id="randomMoodButton">
+          <span>不知道自己现在是什么心情</span>
+          <strong>抽一张未知情绪卡</strong>
+        </button>
+      </section>
+
+      <section class="screen card-screen" id="cardScreen" hidden>
+        <div class="temple-veil" aria-hidden="true"></div>
+        <button class="back-button" id="backButton">‹ 返回</button>
+
+        <article class="emotion-card" id="emotionCard">
+          <span class="card-kicker" id="cardTheme"></span>
+          <h2 id="cardTitle"></h2>
+          <p id="cardIntro"></p>
+          <div class="card-sigil" id="cardSigil"></div>
+        </article>
+
+        <section class="chant-panel">
+          <div class="chant-heading">
+            <div>
+              <p id="chantCategory"></p>
+              <h3 id="chantName"></h3>
+            </div>
+            <button class="pill-button" id="favoriteButton">收藏</button>
+          </div>
+
+          <div class="mantra-block">
+            <p class="mantra-original" id="mantraOriginal"></p>
+            <p class="mantra-reading" id="mantraReading"></p>
+            <p class="mantra-meaning" id="mantraMeaning"></p>
+          </div>
+
+          <div class="origin-block" id="originBlock">
+            <p>出处与背景</p>
+            <strong id="mantraSource"></strong>
+            <span id="mantraStory"></span>
+          </div>
+
+          <div class="practice-row">
+            <button class="primary-button" id="chantButton">开始跟念</button>
+            <div class="count-box">
+              <span id="chantCount">0</span>
+              <small id="targetCount">/ 7</small>
+            </div>
+          </div>
+
+          <div class="audio-panel">
+            <div class="audio-row">
+              <button class="icon-button" id="playToneButton" aria-label="播放读音">♪</button>
+              <div>
+                <strong>开始提示音</strong>
+                <p>点击听一声轻响，再进入自己的节奏。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fortune-panel">
+          <p>幸运卡语</p>
+          <strong id="fortuneText"></strong>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
